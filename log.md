@@ -16,6 +16,9 @@ description: AI Infra 위키의 시간순 변경 기록.
 - `inference/minimax-sparse-attention.md` — MiniMax Sparse Attention (arXiv preprint) · 신규 개념: `concepts/sparse-attention.md` · 백링크 5곳
 - `training/qwen3-8-next.md` — On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability (arXiv preprint) · 신규 개념: `concepts/hybrid-attention.md` · 백링크 8곳
 - `systems/minimax-m4.md` — MiniMax-M4: Scaling Model Intelligence Under Compute Constraints (arXiv preprint) · 신규 개념: `concepts/mixture-of-experts.md` · 백링크 9곳
+- `inference/deepseek-v4-1-flash.md` — DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (arXiv preprint) · 신규 개념: `concepts/kv-cache-compression.md` · 백링크 7곳
+- `inference/mflashkv.md` — MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving (arXiv preprint) · 신규 개념: `concepts/kv-cache-offloading.md` · 백링크 8곳
+- `inference/molt.md` — Mixture-of-Loops Transformer (arXiv preprint) · 신규 개념: `concepts/looped-transformer.md` · 백링크 3곳
 
 ## 2026-12-11 — 최초 번들 (OKF v0.1)
 

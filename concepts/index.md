@@ -11,14 +11,17 @@ timestamp: '2026-12-11'
 
 병렬화·메모리·통신·서빙 등 AI 인프라 논문을 읽는 데 필요한 공통 개념.
 
-이 섹션에는 **24개**의 노트가 있습니다.
+이 섹션에는 **27개**의 노트가 있습니다.
 
 - [AI 인프라 지도 (Overview)](ai-infra-overview.md) — AI 인프라 논문을 학습·추론·커널·시스템·하드웨어 축으로 나눠 보는 이 위키의 출발점.
 - [GPU 메모리 계층 (GPU Memory Hierarchy)](gpu-memory-hierarchy.md) — 레지스터·온칩 SRAM·HBM 으로 이어지는 GPU 메모리 계층과, 데이터 이동이 성능을 좌우하는 이유.
 - [KV 캐시 (KV Cache)](kv-cache.md) — 자기회귀 디코딩에서 이전 토큰들의 어텐션 키·값을 저장해 재사용하는 메모리 구조이자 LLM 서빙의 핵심 자원.
+- [KV 캐시 압축 (KV Cache Compression)](kv-cache-compression.md) — 토큰당 KV 캐시 크기를 엔트리 크기·시퀀스·레이어 축에서 줄여 긴 컨텍스트 서빙의 메모리·저장·전송 비용을 낮추는 기법군.
+- [KV 캐시 오프로딩 (KV Cache Offloading)](kv-cache-offloading.md) — GPU HBM 에 다 담기지 않는 KV 캐시를 호스트 DRAM·SSD 같은 하위 저장 계층에 두고 필요할 때 다시 가져와 서빙 용량을 늘리는 기법.
 - [LLM 강화학습 (Reinforcement Learning for LLMs)](llm-reinforcement-learning.md) — 생성 응답에 보상을 매겨 언어 모델 정책을 갱신하는 후학습 방식과, 롤아웃 생성이 지배하는 그 시스템적 특성.
 - [LLM 서빙 지표 (Serving Metrics)](llm-serving-metrics.md) — TTFT·TPOT·처리량·goodput·SLO 등 LLM 서빙 시스템을 평가할 때 쓰는 지표의 정의와 상충 관계.
 - [데이터 병렬 (Data Parallelism)](data-parallelism.md) — 모델을 장치마다 복제하고 미니배치를 나눠 처리한 뒤 그래디언트를 all-reduce 로 합치는 가장 기본적인 분산 학습 방식.
+- [루프 Transformer (Looped Transformer)](looped-transformer.md) — 같은 Transformer 층 묶음을 여러 번 반복 적용해 파라미터 수를 늘리지 않고 계산 깊이와 표현력을 높이는 모델 구조.
 - [루프라인 모델 (Roofline Model)](roofline-model.md) — 산술 집약도(FLOPs/byte)로 연산이 연산 병목인지 메모리 대역폭 병목인지 판단하는 성능 모델.
 - [샤딩 데이터 병렬 — ZeRO·FSDP (Sharded Data Parallelism)](sharded-data-parallelism.md) — 데이터 병렬의 중복 저장을 없애기 위해 옵티마이저 상태·그래디언트·파라미터를 장치들에 나눠 보관하는 방식.
 - [선형 어텐션 (Linear Attention)](linear-attention.md) — 어텐션 유사도를 특징 맵 내적으로 바꿔 시퀀스 길이에 선형인 비용과 고정 크기 순환 상태로 계산하는 어텐션 계열.
