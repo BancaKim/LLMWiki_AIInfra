@@ -2,6 +2,6 @@
   "accentColor": "#7c5cff",
   "theme": "obsidian",
   "cssTheme": "",
-  "showInlineTitle": true,
-  "showViewHeader": true
+  "showViewHeader": true,
+  "showRibbon": true
 }
