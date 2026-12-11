@@ -162,7 +162,10 @@ def write_root_index(data):
     b += ["", "## ⭐ 필독 논문", ""]
     if must:
         for p in must:
-            b.append(f"- ⭐ [{p['title']}]({p['dir']}/{p['slug']}.md) — {p['fm'].get('venue', '')} {_year(p) or ''}".rstrip())
+            venue, yr = str(p['fm'].get('venue', '') or ''), str(_year(p) or '')
+            if yr and yr in venue:
+                yr = ""  # "ICML 2026" 처럼 게재처에 연도가 이미 있으면 다시 붙이지 않는다
+            b.append(f"- ⭐ [{p['title']}]({p['dir']}/{p['slug']}.md) — {venue} {yr}".rstrip())
     else:
         b.append("_아직 없습니다._")
     b += ["", "## 최근 추가된 논문", ""]

@@ -8,7 +8,7 @@ timestamp: '2026-12-11'
 
 # AI Infra 지식 위키
 
-**AI 인프라** — 대규모 모델을 *학습하고 서빙하는* 시스템 — 에 관한 논문을 한국어로 정리한 [Open Knowledge Format(OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) 지식 번들이자 [Obsidian](https://obsidian.md) 보관소입니다. 현재 노트 **45개** · 논문 **11편** · ⭐ 필독 **3편**.
+**AI 인프라** — 대규모 모델을 *학습하고 서빙하는* 시스템 — 에 관한 논문을 한국어로 정리한 [Open Knowledge Format(OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) 지식 번들이자 [Obsidian](https://obsidian.md) 보관소입니다. 현재 노트 **45개** · 논문 **11편** · ⭐ 필독 **4편**.
 
 > 📥 **논문 추가:** 논문 PDF 를 [`inbox/`](inbox/README.md) 에 올리면 Claude Code 예약 작업이 직접 읽고 노트를 작성해 이 인덱스까지 갱신합니다 (API 키 불필요) → [자동화 설명](automation/paper-ingest.md)
 
@@ -31,13 +31,14 @@ timestamp: '2026-12-11'
 
 ## ⭐ 필독 논문
 
-- ⭐ [DFlash: Block Diffusion for Flash Speculative Decoding](inference/dflash.md) — ICML 2026 2026
-- ⭐ [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](kernels/gated-deltanet-2.md) — NeurIPS 2026 2026
-- ⭐ [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](inference/linear-transformer.md) — ICML 2020 2020
+- ⭐ [DFlash: Block Diffusion for Flash Speculative Decoding](inference/dflash.md) — ICML 2026
+- ⭐ [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](kernels/gated-deltanet-2.md) — NeurIPS 2026
+- ⭐ [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](training/deepseek-r1.md) — Nature 2025
+- ⭐ [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](inference/linear-transformer.md) — ICML 2020
 
 ## 최근 추가된 논문
 
-- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](training/deepseek-r1.md) — `training` · 2026-12-11
+- ⭐ [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](training/deepseek-r1.md) — `training` · 2026-12-11
 - [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](training/qwen3-8-next.md) — `training` · 2026-12-11
 - [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression](inference/deepseek-v4-1-flash.md) — `inference` · 2026-12-11
 - ⭐ [DFlash: Block Diffusion for Flash Speculative Decoding](inference/dflash.md) — `inference` · 2026-12-11

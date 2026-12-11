@@ -84,6 +84,8 @@ TOP_TIER = [
     ("SIGCOMM", r"\bSIGCOMM\b"),
     ("FAST", r"\bFAST\s?['’]?\d{2}\b|File and Storage Technologies"),
     ("VLDB", r"\bVLDB\b|\bPVLDB\b"), ("SIGMOD", r"\bSIGMOD\b"),
+    # 종합 학술지 본지만 (Nature Communications·Nature Machine Intelligence 등 자매지는 제외)
+    ("Nature", r"^\s*Nature\b(?!\s+[A-Z])"), ("Science", r"^\s*Science\b(?!\s+[A-Z])"),
 ]
 SEMI_TIER = [
     ("SoCC", r"\bSoCC\b"), ("ICS", r"\bICS\b"), ("IPDPS", r"\bIPDPS\b"), ("HPDC", r"\bHPDC\b"),

@@ -5,8 +5,9 @@ description: 사람이 주석한 추론 궤적 없이 LLM 의 추론 능력을 �
 tags: [ai-infra, reinforcement-learning, grpo, reasoning, chain-of-thought, rl-infrastructure, distillation, mixture-of-experts]
 authors: [DeepSeek-AI]
 year: 2025
-venue: arXiv preprint
-must_read: false
+venue: Nature 2025
+venue_tier: top-tier
+must_read: true
 arxiv: "2501.12948"
 resource: https://arxiv.org/abs/2501.12948
 source_pdf: sources/pdf/deepseek-r1.pdf
@@ -15,11 +16,13 @@ generated_by: Claude Code (scheduled inbox ingest)
 timestamp: "2026-12-11"
 ---
 
-# DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning
+# ⭐ DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning
 
-> 📄 원문: [PDF](../sources/pdf/deepseek-r1.pdf) · [arXiv:2501.12948](https://arxiv.org/abs/2501.12948) · 게재처: arXiv preprint · Claude 자동 작성 노트 — 수치·주장은 원문으로 확인
+> ⭐ **필독 (MUST-READ)** · 탑티어 학회 게재: **Nature 2025**
 
-> 게재처 근거: “arXiv:2501.12948v2 [cs.CL] 4 Jan 2026”
+> 📄 원문: [PDF](../sources/pdf/deepseek-r1.pdf) · [arXiv:2501.12948](https://arxiv.org/abs/2501.12948) · 게재처: Nature 2025 · Claude 자동 작성 노트 — 수치·주장은 원문으로 확인
+
+> 게재처 근거: 사용자 확인 — Nature 게재. 첨부 PDF 는 arXiv 판(“arXiv:2501.12948v2 [cs.CL] 4 Jan 2026”)이라 PDF 에는 게재 표기가 없다.
 
 **한 줄 요약:** 사람이 주석한 추론 궤적 없이 LLM 의 추론 능력을 키우기 위해, DeepSeek-V3-Base 에 규칙 기반 정답 보상과 GRPO 로 대규모 강화학습을 적용하고(R1-Zero) cold-start SFT·리젝션 샘플링·선호 보상을 더한 다단계 파이프라인(R1)과 전용 RL 인프라를 제시한 논문이다.
 
@@ -75,4 +78,4 @@ LLM 의 추론 능력은 사전학습 규모를 키우거나, 연쇄 사고(CoT)
 
 ## 참고문헌
 
-- DeepSeek-AI (2025). *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*. arXiv preprint. arXiv:2501.12948 — https://arxiv.org/abs/2501.12948
+- DeepSeek-AI (2025). *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*. Nature. arXiv:2501.12948 — https://arxiv.org/abs/2501.12948

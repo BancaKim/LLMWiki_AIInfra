@@ -41,6 +41,7 @@ iCloud 에 두는 **Obsidian 보관소**입니다. 진입점은 [`index.md`](ind
 - **아키텍처**: ASPLOS, ISCA, MICRO, HPCA
 - **HPC·병렬**: SC, PPoPP
 - **네트워크·스토리지·DB**: SIGCOMM, FAST, VLDB, SIGMOD
+- **종합 학술지**: Nature, Science (본지만 — 자매지 제외)
 
 ### 🏅 = 준-탑티어 (⭐ 아님, 보조 표기)
 SoCC, ICS, IPDPS, HPDC, CLUSTER, Middleware, DAC, ICPP, IEEE TPDS, IEEE TC, IEEE Micro
