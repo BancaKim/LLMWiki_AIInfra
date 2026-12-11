@@ -31,3 +31,7 @@ all-reduce 는 reduce-scatter + all-gather 로 구현할 수 있다.
 - **네트워크** — 혼잡 제어, 장애 링크, 대규모 클러스터의 토폴로지 설계가 시스템 논문의 주요 주제다.
 
 도구: [NCCL](../tools/nccl.md)
+
+## 관련 논문
+
+- [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](../training/sparsely-gated-moe.md) — 모델 용량을 늘리면 연산이 비례해 늘어나는 문제를, 게이팅 네트워크가 예제마다 수천 개 FFN 전문가 중 소수만 고르는 Sparsely-Gated MoE 층과 noisy top-k 게이팅·부하 균형 손실·데이터/전문가 병렬 혼합 학습으로 해결해 최대 1370억 파라미터 MoE 로 언어 모델링·번역 성능을 낮은 연산으로 끌어올린 논문.

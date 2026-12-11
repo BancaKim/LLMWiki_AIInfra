@@ -76,3 +76,7 @@ MiniMax Sparse Attention(MSA)은 [희소 어텐션](../concepts/sparse-attention
 ## 참고문헌
 
 - Xunhao Lai, Weiqi Xu, Yufeng Yang, Qiaorui Chen, Yang Xu, Lunbin Zeng et al. (2026). *MiniMax Sparse Attention*. arXiv preprint. arXiv:2606.13392 — https://arxiv.org/abs/2606.13392
+
+## 관련 논문
+
+- [Generating Long Sequences with Sparse Transformers](../training/sparse-transformer.md) — self-attention 의 시퀀스 길이 제곱 비용 때문에 긴 시퀀스를 자기회귀로 모델링하기 어려운 문제를, 어텐션을 strided·fixed 희소 패턴으로 인수분해해 O(n√n) 으로 줄이고 재계산·융합 블록 희소 커널·깊은 네트워크용 초기화를 더해 이미지·텍스트·오디오에서 길이 수만 스텝을 수백 층으로 학습한 논문.

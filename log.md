@@ -19,6 +19,10 @@ description: AI Infra 위키의 시간순 변경 기록.
 - `inference/deepseek-v4-1-flash.md` — DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression (arXiv preprint) · 신규 개념: `concepts/kv-cache-compression.md` · 백링크 7곳
 - `inference/mflashkv.md` — MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving (arXiv preprint) · 신규 개념: `concepts/kv-cache-offloading.md` · 백링크 8곳
 - `inference/molt.md` — Mixture-of-Loops Transformer (arXiv preprint) · 신규 개념: `concepts/looped-transformer.md` · 백링크 3곳
+- ⭐ `inference/pagedattention.md` — Efficient Memory Management for Large Language Model Serving with PagedAttention (SOSP 2023) · 신규 개념: `concepts/paged-kv-cache.md` · 백링크 7곳
+- `training/sparse-transformer.md` — Generating Long Sequences with Sparse Transformers (arXiv preprint) · 백링크 7곳
+- `training/sparsely-gated-moe.md` — Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (arXiv preprint) · 백링크 7곳
+- `training/glm-5.md` — GLM-5: from Vibe Coding to Agentic Engineering (arXiv preprint) · 신규 개념: `concepts/asynchronous-rl-training.md`, `concepts/multi-latent-attention.md` · 백링크 8곳
 
 ## 2026-12-11 — 최초 번들 (OKF v0.1)
 

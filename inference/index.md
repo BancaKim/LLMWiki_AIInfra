@@ -11,7 +11,7 @@ timestamp: '2026-12-11'
 
 LLM 서빙 엔진, 배칭·스케줄링, KV 캐시 관리, 추측 디코딩, 프리필/디코드 분리, 양자화 서빙.
 
-이 섹션에는 **7개**의 노트가 있습니다.
+이 섹션에는 **8개**의 노트가 있습니다.
 
 | ⭐ | 논문 | 연도 | 게재처 | 한 줄 요약 |
 |:--:|------|:----:|--------|-----------|
@@ -21,6 +21,7 @@ LLM 서빙 엔진, 배칭·스케줄링, KV 캐시 관리, 추측 디코딩, 프
 |  | [MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving](mflashkv.md) | 2026 | arXiv preprint | 희소 어텐션 모델의 KV 기록을 분리형 SSD 풀에 두고도 HBM 수준 속도로 서빙하기 위해, 학습된 2-layer lookahead 선택·Softmax Pool FP4 인덱스·4 KiB 페이지 정렬 KV·전역 LRU 캐시·GPU 주도 RDMA–NVMe 엔진을 공동 설계한 시스템. |
 |  | [MiniMax Sparse Attention](minimax-sparse-attention.md) | 2026 | arXiv preprint | GQA 그룹마다 경량 인덱서가 top-k KV 블록을 골라 그 블록에만 softmax 어텐션을 계산하고, exp-free top-k 와 KV-outer 희소 어텐션 커널을 함께 설계해 1M 문맥에서 어텐션 FLOPs 를 28.4× 줄이고 H800 에서 prefill 14.2×·decode 7.6× 속도를 낸 블록 희소 어텐션. |
 |  | [Mixture-of-Loops Transformer](molt.md) | 2026 | arXiv preprint | 루프 Transformer 의 루프 간 피드백을 잔차 상태 대신 KV 메모리로 바꾸고(Mixture-of-Loops Attention), loop forcing 학습과 단일 통과 MoL 디코딩·U-MoLT 인코더–디코더 분리로 비루프 모델 수준의 디코딩 지연과 KV 저장량을 유지하면서 품질을 높인 모델 구조. |
+| ⭐ | [Efficient Memory Management for Large Language Model Serving with PagedAttention](pagedattention.md) | 2023 | SOSP 2023 | LLM 서빙에서 연속 할당·최대 길이 예약 때문에 KV 캐시 메모리가 단편화·중복으로 낭비되는 문제를, 운영체제의 가상 메모리·페이징처럼 KV 캐시를 비연속 고정 크기 블록으로 관리하는 PagedAttention 과 블록 공유·copy-on-write 를 갖춘 서빙 엔진 vLLM 으로 해결해 같은 지연에서 처리량을 2–4× 높인 논문. |
 | ⭐ | [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](linear-transformer.md) | 2020 | ICML 2020 | 소프트맥스 어텐션의 O(N²) 비용과 느린 자기회귀 추론을, 커널 특징 맵 내적과 행렬곱 결합법칙으로 어텐션을 선형화하고 인과 어텐션을 고정 크기 상태의 RNN 으로 재구성해 해결한 논문이다. |
 
 > ⭐ = 탑티어 학회·저널 게재 (기준: [CLAUDE.md](../CLAUDE.md))

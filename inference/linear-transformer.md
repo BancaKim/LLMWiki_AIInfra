@@ -78,3 +78,7 @@ timestamp: "2026-12-11"
 ## 참고문헌
 
 - Angelos Katharopoulos, Apoorv Vyas, Nikolaos Pappas, François Fleuret (2020). *Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention*. ICML 2020. arXiv:2006.16236 — https://arxiv.org/abs/2006.16236
+
+## 관련 논문
+
+- [Generating Long Sequences with Sparse Transformers](../training/sparse-transformer.md) — self-attention 의 시퀀스 길이 제곱 비용 때문에 긴 시퀀스를 자기회귀로 모델링하기 어려운 문제를, 어텐션을 strided·fixed 희소 패턴으로 인수분해해 O(n√n) 으로 줄이고 재계산·융합 블록 희소 커널·깊은 네트워크용 초기화를 더해 이미지·텍스트·오디오에서 길이 수만 스텝을 수백 층으로 학습한 논문.

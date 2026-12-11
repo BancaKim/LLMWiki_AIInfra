@@ -76,3 +76,7 @@ Qwen3.8-Flash-Next 는 총 125B·토큰당 활성 6B 파라미터의 희소 MoE 
 ## 참고문헌
 
 - Zihan Qiu, Zekun Wang, Xiao Li, Yanpeng Li, Yang Xu, Yixuan Wang et al. (2026). *On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability*. arXiv preprint. arXiv:2608.30320 — https://arxiv.org/abs/2608.30320
+
+## 관련 논문
+
+- [Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer](sparsely-gated-moe.md) — 모델 용량을 늘리면 연산이 비례해 늘어나는 문제를, 게이팅 네트워크가 예제마다 수천 개 FFN 전문가 중 소수만 고르는 Sparsely-Gated MoE 층과 noisy top-k 게이팅·부하 균형 손실·데이터/전문가 병렬 혼합 학습으로 해결해 최대 1370억 파라미터 MoE 로 언어 모델링·번역 성능을 낮은 연산으로 끌어올린 논문.
