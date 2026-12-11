@@ -9,7 +9,7 @@
 
 ```
  (맥/아이패드/아이폰/GitHub 웹)        Claude Code 예약 작업 (2시간마다)       iCloud Obsidian 보관소
- inbox/ 에 PDF  ──push──▶  GitHub  ──▶  새 세션이 inbox 확인       ──commit──▶  git pull (Obsidian Git, 맥)
+ inbox/ 에 PDF  ──push──▶  GitHub  ──▶  Claude 대화가 inbox 확인    ──commit──▶  git pull (Obsidian Git, 맥)
                                           1. 중복 검사 (sha256·arXiv ID·제목)          └ iCloud 가 아이패드·아이폰에 동기화
                                           2. Claude 가 PDF 를 직접 읽고 노트 작성
                                           3. 관련 개념 노트에 백링크, 필요하면 개념 노트 신설

@@ -3,7 +3,7 @@
 이 저장소는 **AI Infra LLM Wiki** ([Open Knowledge Format(OKF) v0.1](https://github.com/GoogleCloudPlatform/knowledge-catalog) 번들)이자
 iCloud 에 두는 **Obsidian 보관소**입니다. 진입점은 [`index.md`](index.md), 구조 설명은 [`README.md`](README.md).
 
-논문 노트는 대부분 **자동 생성**됩니다: `inbox/` 에 PDF 가 올라오면 Claude Code 예약 작업 세션이
+논문 노트는 대부분 **자동 생성**됩니다: `inbox/` 에 PDF 가 올라오면 Claude Code 예약 작업이 깨운 대화가
 [`automation/inbox-runbook.md`](automation/inbox-runbook.md) 절차대로 PDF 를 직접 읽고, [`scripts/wiki_ingest.py`](scripts/wiki_ingest.py)
 로 노트를 조립해 `main` 에 커밋합니다(API 키 없음, [자동화 설명](automation/paper-ingest.md)).
 손으로 노트를 추가·수정할 때도 아래 규칙을 따릅니다.

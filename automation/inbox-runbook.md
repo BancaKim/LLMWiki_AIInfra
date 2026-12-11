@@ -1,7 +1,7 @@
 ---
 type: Runbook
-title: inbox 논문 반영 절차 — Claude Code 예약 작업용
-description: 예약 작업으로 뜬 Claude Code 세션이 inbox/ 의 논문 PDF 를 직접 읽고 위키 노트로 만들어 main 에 반영하는 자기완결 절차.
+title: inbox 논문 반영 절차 — Claude Code 용
+description: 예약 작업이 깨운 Claude Code 대화(와 그 하위 에이전트)가 inbox/ 의 논문 PDF 를 직접 읽고 위키 노트로 만들어 main 에 반영하는 절차.
 tags: [automation, runbook, inbox, claude-code]
 timestamp: 2026-12-11
 ---
@@ -10,7 +10,8 @@ timestamp: 2026-12-11
 
 [← 번들 루트](../index.md) · 설정·동작 설명: [paper-ingest.md](paper-ingest.md)
 
-이 문서는 **예약 작업으로 실행된 Claude Code 세션**이 따르는 절차다. API 키는 쓰지 않는다 — 논문은 세션(=Claude)이
+이 문서는 **예약 작업이 깨운 Claude Code 대화**와, 그 대화가 노트 작성을 맡기는 **하위 에이전트**가 따르는 절차다
+(하위 에이전트는 1번의 노트 JSON 작성만 하고 저장소를 바꾸지 않는다. `add`·빌드·커밋은 대화 본체가 한 편씩 순서대로 한다). API 키는 쓰지 않는다 — 논문은 세션(=Claude)이
 직접 읽고, 반복 작업은 [`scripts/wiki_ingest.py`](../scripts/wiki_ingest.py) 가 결정적으로 처리한다.
 루트 [`CLAUDE.md`](../CLAUDE.md) 의 규칙(⭐ 기준·OKF·`notes/`·`.obsidian/` 불가침)을 함께 따른다.
 
@@ -22,7 +23,8 @@ python3 scripts/wiki_ingest.py scan     # ModuleNotFoundError 면: pip install -
 - 결과가 `[]` 이면 **아무것도 바꾸지 말고 "inbox 비어 있음" 한 줄로 끝낸다** (커밋·푸시 없음).
 - `"ok": false` 항목은 건드리지 말고 마지막 보고에 적는다 (iCloud 자리표시자는 다음 실행에서 정상이 될 수 있음).
 - `duplicate_of` 가 있으면 → `python3 scripts/wiki_ingest.py skip --pdf <pdf> --reason "이미 있음: <duplicate_of>"`.
-- 한 번에 **최대 5편**. 나머지는 다음 실행에 맡긴다.
+- 편수 제한 없음. 논문 2~3편씩 묶어 하위 에이전트에 나눠 맡기고, 모인 JSON 을 순서대로 `add` 한다.
+  여러 노트가 같은 개념을 다른 slug 로 새로 만들려 하면(예: `multi-head-latent-attention` vs `multi-latent-attention`) 하나로 합친다.
 
 ## 1. 논문 1편마다
 
