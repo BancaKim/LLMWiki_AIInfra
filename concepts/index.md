@@ -11,7 +11,7 @@ timestamp: '2026-12-11'
 
 병렬화·메모리·통신·서빙 등 AI 인프라 논문을 읽는 데 필요한 공통 개념.
 
-이 섹션에는 **30개**의 노트가 있습니다.
+이 섹션에는 **31개**의 노트가 있습니다.
 
 - [AI 인프라 지도 (Overview)](ai-infra-overview.md) — AI 인프라 논문을 학습·추론·커널·시스템·하드웨어 축으로 나눠 보는 이 위키의 출발점.
 - [GPU 메모리 계층 (GPU Memory Hierarchy)](gpu-memory-hierarchy.md) — 레지스터·온칩 SRAM·HBM 으로 이어지는 GPU 메모리 계층과, 데이터 이동이 성능을 좌우하는 이유.
@@ -39,6 +39,7 @@ timestamp: '2026-12-11'
 - [페이지 기반 KV 캐시 (Paged KV Cache)](paged-kv-cache.md) — KV 캐시를 고정 크기 블록으로 나눠 블록 테이블로 비연속 물리 메모리에 매핑하고, 필요할 때만 블록을 할당·공유해 단편화를 없애는 LLM 서빙 메모리 관리 방식.
 - [프리필과 디코드 (Prefill and Decode)](prefill-and-decode.md) — LLM 추론의 두 단계 — 프롬프트 전체를 한 번에 처리하는 프리필과 토큰을 하나씩 생성하는 디코드 — 의 서로 다른 성질과 분리 서빙.
 - [하이브리드 어텐션 (Hybrid Attention)](hybrid-attention.md) — 선형 어텐션·SSM·슬라이딩 윈도우 같은 선형 비용 레이어와 전역 softmax 어텐션 레이어를 레이어별로 섞어 장문맥 비용과 검색 능력을 함께 얻는 모델 구조.
+- [하이퍼 커넥션 (Hyper-Connections)](hyper-connections.md) — 잔차 스트림을 n 개의 병렬 스트림으로 넓히고 학습 가능한 작은 행렬로 스트림 간 혼합과 층 입출력 연결 강도를 정하는 잔차 연결의 일반화.
 - [혼합 정밀도 학습 (Mixed-Precision Training)](mixed-precision-training.md) — FP16·BF16·FP8 같은 낮은 정밀도로 계산하면서 정확도에 민감한 부분은 높은 정밀도로 유지해 속도와 메모리를 얻는 학습 기법.
 - [확산 언어 모델 (Diffusion Language Model)](diffusion-language-model.md) — 마스크된 토큰 시퀀스를 여러 단계에 걸쳐 병렬로 복원해 텍스트를 생성하는 언어 모델로, 자기회귀 디코딩의 순차성을 깨는 대안.
 - [활성화 재계산 (Activation Checkpointing)](activation-checkpointing.md) — 역전파에 필요한 활성화를 모두 저장하지 않고 일부만 저장했다가 다시 계산해 메모리를 줄이는 기법.

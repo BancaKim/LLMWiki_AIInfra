@@ -23,6 +23,8 @@ description: AI Infra 위키의 시간순 변경 기록.
 - `training/sparse-transformer.md` — Generating Long Sequences with Sparse Transformers (arXiv preprint) · 백링크 7곳
 - `training/sparsely-gated-moe.md` — Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer (arXiv preprint) · 백링크 7곳
 - `training/glm-5.md` — GLM-5: from Vibe Coding to Agentic Engineering (arXiv preprint) · 신규 개념: `concepts/asynchronous-rl-training.md`, `concepts/multi-latent-attention.md` · 백링크 8곳
+- `training/deepseek-v3-2.md` — DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (arXiv preprint) · 백링크 8곳
+- `training/mhc.md` — mHC: Manifold-Constrained Hyper-Connections (arXiv preprint) · 신규 개념: `concepts/hyper-connections.md` · 백링크 7곳
 
 ## 2026-12-11 — 최초 번들 (OKF v0.1)
 

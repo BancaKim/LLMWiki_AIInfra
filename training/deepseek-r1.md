@@ -79,3 +79,7 @@ LLM 의 추론 능력은 사전학습 규모를 키우거나, 연쇄 사고(CoT)
 ## 참고문헌
 
 - DeepSeek-AI (2025). *DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*. Nature. arXiv:2501.12948 — https://arxiv.org/abs/2501.12948
+
+## 관련 논문
+
+- [DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models](deepseek-v3-2.md) — 장문맥 효율과 오픈 모델의 추론·에이전트 성능 격차를 줄이기 위해, 경량 인덱서가 top-k 토큰을 고르는 DeepSeek Sparse Attention(DSA)을 계속 학습으로 도입하고, Keep Routing 등 MoE RL 안정화 장치로 사전학습 비용의 10% 를 넘는 RL 을 돌리며 대규모 합성 에이전트 과제로 후학습한 모델 보고서다.
