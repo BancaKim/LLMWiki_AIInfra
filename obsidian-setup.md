@@ -14,7 +14,7 @@ timestamp: 2026-12-11
 > GitHub ↔ iCloud 다리는 **맥 한 대**(Obsidian Git)가 맡습니다.
 
 ```
-아이폰·아이패드 ──iCloud──▶ 맥 보관소 ──Obsidian Git push──▶ GitHub (inbox → Actions → 노트 커밋)
+아이폰·아이패드 ──iCloud──▶ 맥 보관소 ──Obsidian Git push──▶ GitHub (inbox → Claude 예약 작업 → 노트 커밋)
 아이폰·아이패드 ◀─iCloud── 맥 보관소 ◀─Obsidian Git pull──── GitHub
 ```
 
@@ -45,7 +45,7 @@ timestamp: 2026-12-11
 1. App Store 에서 **Obsidian** 설치.
 2. **Open folder as vault** → iCloud 의 `LLMWiki_AIInfra` 선택. 끝.
 3. ⚠️ 모바일에서는 **Git 플러그인을 켜지 마세요** — GitHub 동기화는 맥에서만.
-4. 논문 추가: [`inbox/links.md`](inbox/README.md) 에 arXiv 링크를 적거나 Files 앱으로 PDF 를 `inbox/` 에 저장
+4. 논문 추가: Files 앱으로 PDF 를 [`inbox/`](inbox/README.md) 에 저장
    → 맥이 켜져 있을 때 push 됩니다. 맥이 꺼져 있으면 GitHub 앱에서 `inbox/` 로 바로 업로드해도 됩니다.
 
 ## 🔧 동기화 충돌이 났을 때 (맥에서 한 줄)

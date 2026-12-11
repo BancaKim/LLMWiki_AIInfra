@@ -25,7 +25,7 @@ ROOT = os.environ.get("WIKI_ROOT") or os.path.dirname(HERE)
 TS = datetime.date.today().isoformat()
 OKF_VERSION = "0.1"
 
-# (dir, 제목, 설명) — 섹션을 늘릴 때는 여기와 ingest_papers.py 의 SECTIONS 를 함께 고친다.
+# (dir, 제목, 설명) — 섹션을 늘릴 때는 여기와 wiki_ingest.py 의 PAPER_SECTIONS·ALL_DIRS 를 함께 고친다.
 SECTIONS = [
     ("concepts",  "개념 (Concepts)",            "병렬화·메모리·통신·서빙 등 AI 인프라 논문을 읽는 데 필요한 공통 개념."),
     ("training",  "분산 학습 (Training)",        "대규모 모델 학습 시스템: 데이터·텐서·파이프라인·전문가 병렬, 샤딩, 정밀도, 장애 내성."),
@@ -145,8 +145,8 @@ def write_root_index(data):
         "[Open Knowledge Format(OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) 지식 번들이자 "
         f"[Obsidian](https://obsidian.md) 보관소입니다. 현재 노트 **{total}개** · 논문 **{len(papers)}편** · ⭐ 필독 **{len(must)}편**.",
         "",
-        "> 📥 **논문 추가:** PDF나 arXiv 링크를 [`inbox/`](inbox/README.md) 에 올리면 GitHub Actions 가 Claude 로 노트를 "
-        "작성하고 이 인덱스까지 갱신합니다 → [자동화 설명](automation/paper-ingest.md)",
+        "> 📥 **논문 추가:** 논문 PDF 를 [`inbox/`](inbox/README.md) 에 올리면 Claude Code 예약 작업이 직접 읽고 노트를 "
+        "작성해 이 인덱스까지 갱신합니다 (API 키 불필요) → [자동화 설명](automation/paper-ingest.md)",
         "",
         "## 여기서 시작하기",
         "",

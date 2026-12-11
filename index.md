@@ -10,7 +10,7 @@ timestamp: '2026-12-11'
 
 **AI 인프라** — 대규모 모델을 *학습하고 서빙하는* 시스템 — 에 관한 논문을 한국어로 정리한 [Open Knowledge Format(OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) 지식 번들이자 [Obsidian](https://obsidian.md) 보관소입니다. 현재 노트 **25개** · 논문 **0편** · ⭐ 필독 **0편**.
 
-> 📥 **논문 추가:** PDF나 arXiv 링크를 [`inbox/`](inbox/README.md) 에 올리면 GitHub Actions 가 Claude 로 노트를 작성하고 이 인덱스까지 갱신합니다 → [자동화 설명](automation/paper-ingest.md)
+> 📥 **논문 추가:** 논문 PDF 를 [`inbox/`](inbox/README.md) 에 올리면 Claude Code 예약 작업이 직접 읽고 노트를 작성해 이 인덱스까지 갱신합니다 (API 키 불필요) → [자동화 설명](automation/paper-ingest.md)
 
 ## 여기서 시작하기
 

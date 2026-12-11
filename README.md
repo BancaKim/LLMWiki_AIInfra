@@ -8,20 +8,18 @@
 ## 📥 논문을 올리면 위키가 자라는 구조
 
 ```
- (맥/아이패드/아이폰/GitHub 웹)          GitHub Actions                       iCloud Obsidian 보관소
- inbox/ 에 PDF 또는 arXiv 링크  ──push──▶  ingest-papers.yml        ──commit──▶  git pull (Obsidian Git, 맥)
-                                          └ scripts/ingest_papers.py            └ iCloud 가 아이패드·아이폰에 동기화
-                                             1. PDF·arXiv 메타데이터 확보
-                                             2. 중복 검사 (arXiv ID·sha256·제목)
-                                             3. Claude 가 PDF 를 읽고 노트 작성
-                                             4. 관련 개념 노트에 백링크, 필요하면 개념 노트 신설
-                                             5. 인덱스·⭐목록·log.md 갱신
+ (맥/아이패드/아이폰/GitHub 웹)        Claude Code 예약 작업 (2시간마다)       iCloud Obsidian 보관소
+ inbox/ 에 PDF  ──push──▶  GitHub  ──▶  새 세션이 inbox 확인       ──commit──▶  git pull (Obsidian Git, 맥)
+                                          1. 중복 검사 (sha256·arXiv ID·제목)          └ iCloud 가 아이패드·아이폰에 동기화
+                                          2. Claude 가 PDF 를 직접 읽고 노트 작성
+                                          3. 관련 개념 노트에 백링크, 필요하면 개념 노트 신설
+                                          4. 인덱스·⭐목록·log.md 갱신 → main 커밋
 ```
 
-- **올리는 방법** — 넷 중 편한 것: ① 보관소의 `inbox/` 폴더에 PDF 끌어다 놓기(맥의 Obsidian Git 이 자동 push)
-  ② `inbox/links.md` 에 arXiv 링크 한 줄 ③ 맥에서 [`scripts/add-paper.command`](scripts/add-paper.command) 더블클릭
-  ④ GitHub 웹/앱에서 `inbox/` 에 Upload files. 자세히: [inbox/README.md](inbox/README.md)
-- **최초 1회 설정**: 저장소 Secret `ANTHROPIC_API_KEY` 등록 → [automation/paper-ingest.md](automation/paper-ingest.md)
+- **올리는 방법** — 셋 중 편한 것: ① 보관소의 `inbox/` 폴더에 PDF 끌어다 놓기(맥의 Obsidian Git 이 자동 push)
+  ② 맥에서 [`scripts/add-paper.command`](scripts/add-paper.command) 더블클릭 ③ GitHub 웹/앱에서 `inbox/` 에 Upload files.
+  자세히: [inbox/README.md](inbox/README.md)
+- **API 키 불필요** — Claude Code 예약 작업이 구독으로 처리 → [automation/paper-ingest.md](automation/paper-ingest.md)
 - **Obsidian·iCloud 설정**: [obsidian-setup.md](obsidian-setup.md) (맥에서 `scripts/setup-mac.command` 한 번)
 
 ## 번들 구조
@@ -38,7 +36,7 @@
 ├── inbox/              # ← 논문 투입구 (처리되면 비워짐, 실패는 inbox/failed/)
 ├── notes/              # 개인 메모 (봇·Claude 가 절대 건드리지 않음)
 ├── automation/         # 자동화 설명
-├── scripts/            # ingest_papers.py · build_wiki.py · 맥 스크립트
+├── scripts/            # wiki_ingest.py · build_wiki.py · 맥 스크립트
 └── tests/              # 오프라인 테스트
 ```
 
@@ -68,7 +66,7 @@ timestamp: 2026-12-11
 ```bash
 python -m unittest discover -s tests          # 오프라인 테스트
 python scripts/build_wiki.py                  # 인덱스 재생성 + 링크/frontmatter 검사
-DRY_RUN=1 python scripts/ingest_papers.py     # inbox 에 무엇이 처리될지 미리 보기
+python scripts/wiki_ingest.py scan           # inbox 에 무엇이 처리될지 미리 보기
 ```
 
 큐레이션·⭐ 기준과 브랜치 규칙은 [CLAUDE.md](CLAUDE.md).

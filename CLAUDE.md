@@ -3,10 +3,10 @@
 이 저장소는 **AI Infra LLM Wiki** ([Open Knowledge Format(OKF) v0.1](https://github.com/GoogleCloudPlatform/knowledge-catalog) 번들)이자
 iCloud 에 두는 **Obsidian 보관소**입니다. 진입점은 [`index.md`](index.md), 구조 설명은 [`README.md`](README.md).
 
-논문 노트는 대부분 **자동 생성**됩니다: `inbox/` 에 PDF·arXiv 링크가 올라오면
-GitHub Actions([`.github/workflows/ingest-papers.yml`](.github/workflows/ingest-papers.yml))가
-[`scripts/ingest_papers.py`](scripts/ingest_papers.py) 로 Claude 를 호출해 노트를 쓰고 `main` 에 커밋합니다
-([자동화 설명](automation/paper-ingest.md)). Claude Code 세션에서 손으로 노트를 추가·수정할 때도 아래 규칙을 따릅니다.
+논문 노트는 대부분 **자동 생성**됩니다: `inbox/` 에 PDF 가 올라오면 Claude Code 예약 작업 세션이
+[`automation/inbox-runbook.md`](automation/inbox-runbook.md) 절차대로 PDF 를 직접 읽고, [`scripts/wiki_ingest.py`](scripts/wiki_ingest.py)
+로 노트를 조립해 `main` 에 커밋합니다(API 키 없음, [자동화 설명](automation/paper-ingest.md)).
+손으로 노트를 추가·수정할 때도 아래 규칙을 따릅니다.
 
 ---
 
@@ -25,7 +25,7 @@ GitHub Actions([`.github/workflows/ingest-papers.yml`](.github/workflows/ingest-
 | `surveys/` | 서베이·튜토리얼 |
 | `tools/` | 오픈소스 프레임워크·라이브러리·벤치마크 |
 
-섹션을 늘릴 때는 `scripts/build_wiki.py` 의 `SECTIONS` 와 `scripts/ingest_papers.py` 의 `PAPER_SECTIONS`·`ALL_DIRS` 를 함께 고친다.
+섹션을 늘릴 때는 `scripts/build_wiki.py` 의 `SECTIONS` 와 `scripts/wiki_ingest.py` 의 `PAPER_SECTIONS`·`ALL_DIRS` 를 함께 고친다.
 
 ---
 
@@ -48,7 +48,7 @@ SoCC, ICS, IPDPS, HPDC, CLUSTER, Middleware, DAC, ICPP, IEEE TPDS, IEEE TC, IEEE
 ### 등급 없음
 워크숍(탑티어 학회 부속 포함), arXiv 프리프린트(정식 게재 확인 전), 기업 기술 블로그·백서.
 
-> 판정은 **코드가 결정적으로** 한다: `ingest_papers.py` 의 `TOP_TIER`/`SEMI_TIER` 정규식이 frontmatter `venue` 를 보고 정한다.
+> 판정은 **코드가 결정적으로** 한다: `wiki_ingest.py` 의 `TOP_TIER`/`SEMI_TIER` 정규식이 frontmatter `venue` 를 보고 정한다.
 > 위 목록을 바꾸면 그 두 목록도 함께 고칠 것. 게재처는 원문·arXiv `journal_ref`/`comment` 에 근거가 있을 때만 적고,
 > 근거 문구를 노트의 `게재처 근거` 줄에 남긴다. 근거가 없으면 `arXiv preprint` 또는 `(미확인)`.
 
@@ -74,11 +74,11 @@ SoCC, ICS, IPDPS, HPDC, CLUSTER, Middleware, DAC, ICPP, IEEE TPDS, IEEE TC, IEEE
 
 ## 🔄 동기화·브랜치 규칙 (사용자 Obsidian 보관소 보호)
 
-- 사용자의 맥 Obsidian 보관소(iCloud)는 **`main`** 을 추적한다. 자동 반영 봇도 `main` 에 직접 커밋한다
-  (사용자 = `inbox/`·`notes/` 에만 쓰기, 봇 = 위키 페이지에만 쓰기 → 같은 파일을 두 쪽이 고치지 않음).
-- Claude Code 세션에서 손으로 작업할 때는 `claude/` 작업 브랜치에서 커밋하고 **PR 로 `main` 에 반영**한다.
+- 사용자의 맥 Obsidian 보관소(iCloud)는 **`main`** 을 추적한다. **inbox 반영(예약 작업)은 `main` 에 직접 커밋·푸시**한다
+  — 사용자가 허락한 방식이다 (사용자 = `inbox/`·`notes/` 에만 쓰기, 반영 세션 = 위키 페이지에만 쓰기 → 같은 파일을 두 쪽이 고치지 않음).
+- 그 밖에 구조 변경 등 손으로 하는 큰 작업은 `claude/` 작업 브랜치에서 커밋하고 **PR 로 `main` 에 반영**한다.
 - **`notes/` 는 사용자 개인 영역** — 만들거나 수정·삭제하지 않는다(최초 안내 파일 `notes/index.md` 제외). OKF 검증 대상에서도 제외.
-- **`inbox/` 는 사용자 투입구** — 봇이 처리한 항목만 지운다(처리 못 한 것은 `inbox/failed/` 로 옮기고 사유를 남김).
+- **`inbox/` 는 사용자 투입구** — 처리한 PDF 만 옮긴다(처리 못 한 것은 `inbox/failed/` 로 옮기고 사유를 남김).
 - `.obsidian/` 설정은 사용자 것 — 수정하지 않는다(플러그인·테마·캐시는 `.gitignore`).
 - 보관소 충돌 시 [`scripts/fix-sync-conflict.command`](scripts/fix-sync-conflict.command) 로 복구 안내 ([obsidian-setup.md](obsidian-setup.md)).
 
