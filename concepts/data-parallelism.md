@@ -29,3 +29,7 @@ timestamp: 2026-12-11
 
 대규모 학습은 데이터·텐서·파이프라인 병렬을 겹쳐 쓴다(흔히 "3D 병렬"). 보통 통신이 잦은 텐서 병렬은 노드 안,
 파이프라인은 노드 사이, 데이터 병렬은 가장 바깥에 둔다. 도구: [Megatron-LM](../tools/megatron-lm.md), [DeepSpeed](../tools/deepspeed.md).
+
+## 관련 논문
+
+- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](../training/deepseek-r1.md) — 사람이 주석한 추론 궤적 없이 LLM 의 추론 능력을 키우기 위해, DeepSeek-V3-Base 에 규칙 기반 정답 보상과 GRPO 로 대규모 강화학습을 적용하고(R1-Zero) cold-start SFT·리젝션 샘플링·선호 보상을 더한 다단계 파이프라인(R1)과 전용 RL 인프라를 제시한 논문이다.

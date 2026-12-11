@@ -28,3 +28,7 @@ Orca(Yu et al., OSDI 2022)가 이 방식을 제안했고, 이후 대부분의 �
 ## 함께 볼 개념
 
 [서빙 지표](llm-serving-metrics.md) · 도구: [vLLM](../tools/vllm.md), [SGLang](../tools/sglang.md), [TensorRT-LLM](../tools/tensorrt-llm.md)
+
+## 관련 논문
+
+- [DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation](../inference/dspark.md) — 병렬 초안 모델의 접미부 수용률 감쇠와 고부하 시 검증 낭비를, 병렬 백본에 경량 순차 헤드를 붙인 반자기회귀 초안과 보정된 신뢰도·엔진 처리량 프로파일로 요청별 검증 길이를 정하는 하드웨어 인지 스케줄러로 해결해 DeepSeek-V4 서빙에 배치한 추측 디코딩 프레임워크.

@@ -33,3 +33,7 @@ PyTorch 의 **FSDP**(Fully Sharded Data Parallel)는 ZeRO-3 와 같은 발상을
 - **오프로딩**: 상태를 CPU 메모리나 NVMe 로 내보내 더 큰 모델을 다루는 확장(ZeRO-Offload/Infinity 계열)도 있다.
 
 도구: [DeepSpeed](../tools/deepspeed.md)
+
+## 관련 논문
+
+- [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](../training/qwen3-8-next.md) — 125B-A6B MoE 인 Qwen3.8-Flash-Next 를 GDN 하이브리드 어텐션·압축 인덱서 희소 어텐션(QSA)·게이트 잔차(GR)·n-gram 임베딩과 Muon 옵티마이저로 설계하고, 손실·단계별 비용·하이퍼파라미터·학습 안정성을 함께 평가해 이전 397B-A17B 플래그십 수준의 품질을 약 1/9 학습 FLOPs 로 얻은 아키텍처 보고서.

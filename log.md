@@ -6,6 +6,17 @@ description: AI Infra 위키의 시간순 변경 기록.
 
 # 변경 이력 (Changelog)
 
+## 2026-12-11 — 논문 반영 (inbox)
+
+- ⭐ `inference/linear-transformer.md` — Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention (ICML 2020) · 신규 개념: `concepts/linear-attention.md` · 백링크 4곳
+- ⭐ `inference/dflash.md` — DFlash: Block Diffusion for Flash Speculative Decoding (ICML 2026) · 신규 개념: `concepts/diffusion-language-model.md` · 백링크 6곳
+- `inference/dspark.md` — DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation (arXiv preprint) · 백링크 6곳
+- ⭐ `kernels/gated-deltanet-2.md` — Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention (NeurIPS 2026) · 백링크 7곳
+- `training/deepseek-r1.md` — DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (arXiv preprint) · 신규 개념: `concepts/llm-reinforcement-learning.md` · 백링크 6곳
+- `inference/minimax-sparse-attention.md` — MiniMax Sparse Attention (arXiv preprint) · 신규 개념: `concepts/sparse-attention.md` · 백링크 5곳
+- `training/qwen3-8-next.md` — On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability (arXiv preprint) · 신규 개념: `concepts/hybrid-attention.md` · 백링크 8곳
+- `systems/minimax-m4.md` — MiniMax-M4: Scaling Model Intelligence Under Compute Constraints (arXiv preprint) · 신규 개념: `concepts/mixture-of-experts.md` · 백링크 9곳
+
 ## 2026-12-11 — 최초 번들 (OKF v0.1)
 
 노트 **25개**로 위키를 생성했습니다 (논문 0편 — 논문은 `inbox/` 로 들어오는 대로 자동 반영).

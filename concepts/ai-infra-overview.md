@@ -31,3 +31,8 @@ AI 인프라는 **대규모 모델을 학습하고 서빙하는 데 필요한 �
 4. 도구: [vLLM](../tools/vllm.md) · [SGLang](../tools/sglang.md) · [Megatron-LM](../tools/megatron-lm.md) · [DeepSpeed](../tools/deepspeed.md) · [NCCL](../tools/nccl.md) · [Triton](../tools/triton.md)
 
 새 논문은 [`inbox/`](../inbox/README.md) 에 올리면 해당 섹션에 노트가 생기고, 관련 개념 노트의 **관련 논문** 목록에 자동으로 연결된다.
+
+## 관련 논문
+
+- [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](../inference/linear-transformer.md) — 소프트맥스 어텐션의 O(N²) 비용과 느린 자기회귀 추론을, 커널 특징 맵 내적과 행렬곱 결합법칙으로 어텐션을 선형화하고 인과 어텐션을 고정 크기 상태의 RNN 으로 재구성해 해결한 논문이다.
+- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](../training/deepseek-r1.md) — 사람이 주석한 추론 궤적 없이 LLM 의 추론 능력을 키우기 위해, DeepSeek-V3-Base 에 규칙 기반 정답 보상과 GRPO 로 대규모 강화학습을 적용하고(R1-Zero) cold-start SFT·리젝션 샘플링·선호 보상을 더한 다단계 파이프라인(R1)과 전용 RL 인프라를 제시한 논문이다.

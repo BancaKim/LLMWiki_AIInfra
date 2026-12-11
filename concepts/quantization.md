@@ -31,3 +31,7 @@ LLM 추론 비용의 큰 부분이 메모리 용량과 대역폭이기 때문이
 ## 함께 볼 개념
 
 [혼합 정밀도 학습](mixed-precision-training.md)
+
+## 관련 논문
+
+- [MiniMax-M4: Scaling Model Intelligence Under Compute Constraints](../systems/minimax-m4.md) — HBM·연산이 제한된 이종 가속기에서 2.74T MoE 모델을 학습·서빙하기 위해, 하드웨어에 맞춘 희소 어텐션 MSA2·SSD 기반 KV 저장(MFlashKV)·전력 인지 추론 최적화·RL 인프라(Forge)를 모델과 함께 공동 설계한 기술 보고서.
