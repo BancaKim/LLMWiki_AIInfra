@@ -414,7 +414,13 @@ def cmd_add(a):
     new_concepts = []
     for c in (j.get("new_concepts") or [])[:2]:
         cslug = re.sub(r"[^a-z0-9-]+", "-", (c.get("slug") or "").lower()).strip("-")
-        if not cslug or cslug in catalog or not c.get("title") or not c.get("body"):
+        if cslug in catalog:
+            # 같은 배치의 앞 논문이 이미 만든 개념 등: 새로 쓰지 않고 관련 링크로만 잇는다
+            j.setdefault("related", [])
+            if cslug not in j["related"]:
+                j["related"].append(cslug)
+            continue
+        if not cslug or not c.get("title") or not c.get("body"):
             continue
         used.add(cslug)
         catalog[cslug] = {"slug": cslug, "dir": "concepts", "title": c["title"].strip(),
