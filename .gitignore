@@ -1,0 +1,19 @@
+# Obsidian — 기기별 캐시(동기화 충돌 방지: 커밋하지 않음)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/**/data.json
+# 플러그인·테마 코드(기기별 설치물, 커밋하면 충돌·용량 증가)
+.obsidian/plugins/
+.obsidian/themes/
+.trash/
+
+# macOS / iOS / Windows
+.DS_Store
+.AppleDouble
+Thumbs.db
+*.icloud
+
+# Python
+__pycache__/
+*.pyc

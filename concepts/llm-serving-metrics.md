@@ -1,0 +1,30 @@
+---
+type: Concept
+title: "LLM 서빙 지표 (Serving Metrics)"
+description: "TTFT·TPOT·처리량·goodput·SLO 등 LLM 서빙 시스템을 평가할 때 쓰는 지표의 정의와 상충 관계."
+tags: [ai-infra, metrics, slo, llm-serving]
+timestamp: 2026-12-11
+---
+
+# LLM 서빙 지표 (Serving Metrics)
+
+[← 개념 목록](index.md)
+
+## 정의
+
+| 지표 | 뜻 |
+|------|----|
+| **TTFT** (Time To First Token) | 요청 도착부터 첫 토큰까지 — 대기 + [프리필](prefill-and-decode.md) 시간 |
+| **TPOT / ITL** (Time Per Output Token / Inter-Token Latency) | 이후 토큰 사이 간격 — 디코드 속도 |
+| **E2E 지연** | 전체 응답 완료까지 ≈ TTFT + TPOT × (출력 토큰 수 − 1) |
+| **처리량** | 초당 요청 수 또는 초당 토큰 수 |
+| **Goodput** | **지연 SLO 를 지킨** 요청만 센 처리량 |
+
+## 왜 중요한가
+
+서빙 논문의 주장은 대부분 "같은 SLO 에서 처리량(또는 goodput)이 몇 배" 형태다. 그래서 비교할 때
+**어떤 SLO·워크로드(입출력 길이 분포)·도착률**에서 측정했는지 확인해야 한다.
+
+- 배치를 키우면 처리량은 오르지만 TPOT·TTFT 가 나빠질 수 있다 → [연속 배칭](continuous-batching.md), 스케줄링.
+- 프리필과 디코드는 서로 다른 지표에 영향을 준다 → 분리 서빙.
+- 평균보다 꼬리 지연(P90·P99)이 사용자 경험과 SLO 위반을 결정한다.

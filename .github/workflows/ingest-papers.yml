@@ -1,0 +1,86 @@
+name: Ingest papers → wiki
+
+# inbox/ 에 PDF·arXiv 링크가 올라오면 Claude 가 OKF 노트를 써서 main 에 커밋한다.
+# 필요: 저장소 secret ANTHROPIC_API_KEY. 선택: 저장소 variable ANTHROPIC_MODEL / ANTHROPIC_EFFORT.
+on:
+  push:
+    branches: [main]
+    paths: ["inbox/**"]
+  schedule:
+    # 매일 1회 남은 inbox 를 쓸어 담는다(비어 있으면 API 호출 없이 바로 끝남).
+    # 20:37 UTC = 05:37 KST. 정각을 피한 시각.
+    - cron: "37 20 * * *"
+  workflow_dispatch:
+    inputs:
+      arxiv_ids:
+        description: "바로 추가할 arXiv ID/URL (공백·쉼표 구분, 비우면 inbox 만 처리)"
+        default: ""
+      max_papers:
+        description: "이번 실행에서 처리할 최대 편수"
+        default: "10"
+      dry_run:
+        description: "true 면 무엇을 처리할지만 보여주고 아무것도 쓰지 않음"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingest-papers
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --quiet "anthropic>=2.20" pyyaml pypdf
+
+      - name: Ingest inbox
+        id: ingest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          ANTHROPIC_EFFORT: ${{ vars.ANTHROPIC_EFFORT }}
+          ARXIV_IDS: ${{ github.event.inputs.arxiv_ids }}
+          MAX_PAPERS: ${{ github.event.inputs.max_papers || '10' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          COMMIT_MSG_FILE: ${{ runner.temp }}/commit_msg.txt
+        # 일부 논문이 실패해도 성공분·실패 이동(inbox/failed)은 커밋하고, 상태 코드는 마지막에 돌려준다
+        run: |
+          set +e
+          python scripts/ingest_papers.py
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Commit & push
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          COMMIT_MSG_FILE: ${{ runner.temp }}/commit_msg.txt
+        run: |
+          git config user.name  "llmwiki-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          [ -f "$COMMIT_MSG_FILE" ] || echo "wiki: ingest papers" > "$COMMIT_MSG_FILE"
+          git commit -q -F "$COMMIT_MSG_FILE"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            echo "push 재시도 $i"; sleep $((i * 5))
+          done
+          exit 1
+
+      - name: Report status
+        if: steps.ingest.outputs.status != '0'
+        run: |
+          echo "::error::일부/전체 논문 처리 실패 (status=${{ steps.ingest.outputs.status }}) — inbox/failed/ 의 .error.txt 를 확인하세요"
+          exit 1
