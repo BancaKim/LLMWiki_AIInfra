@@ -11,7 +11,7 @@ timestamp: '2026-12-13'
 
 병렬화·메모리·통신·서빙 등 AI 인프라 논문을 읽는 데 필요한 공통 개념.
 
-이 섹션에는 **33개**의 노트가 있습니다.
+이 섹션에는 **34개**의 노트가 있습니다.
 
 - [AI 인프라 지도 (Overview)](ai-infra-overview.md) — AI 인프라 논문을 학습·추론·커널·시스템·하드웨어 축으로 나눠 보는 이 위키의 출발점.
 - [GPU 메모리 계층 (GPU Memory Hierarchy)](gpu-memory-hierarchy.md) — 레지스터·온칩 SRAM·HBM 으로 이어지는 GPU 메모리 계층과, 데이터 이동이 성능을 좌우하는 이유.
@@ -26,6 +26,7 @@ timestamp: '2026-12-13'
 - [루프라인 모델 (Roofline Model)](roofline-model.md) — 산술 집약도(FLOPs/byte)로 연산이 연산 병목인지 메모리 대역폭 병목인지 판단하는 성능 모델.
 - [멀티 잠재 어텐션 (Multi-head Latent Attention)](multi-latent-attention.md) — 키·값을 헤드별로 저장하지 않고 저차원 잠재 벡터 하나로 압축해 캐시하고, 계산 시 헤드별 키·값으로 복원하거나 흡수해 KV 캐시 크기를 크게 줄이는 어텐션 구조.
 - [비동기 강화학습 학습 (Asynchronous RL Training)](asynchronous-rl-training.md) — 롤아웃 생성(추론)과 정책 갱신(학습)을 서로 다른 장치·엔진으로 분리해 동시에 돌려, 길이가 불균형한 롤아웃 때문에 생기는 GPU 유휴를 없애는 LLM 강화학습 시스템 방식.
+- [사전학습 데이터 큐레이션 (Pretraining Data Curation)](pretraining-data-curation.md) — Common Crawl 같은 원시 웹 데이터에서 텍스트를 추출하고 언어 판별·중복 제거·품질 필터링·혼합 비율 조정을 거쳐 LLM 사전학습 말뭉치를 만드는 과정.
 - [샤딩 데이터 병렬 — ZeRO·FSDP (Sharded Data Parallelism)](sharded-data-parallelism.md) — 데이터 병렬의 중복 저장을 없애기 위해 옵티마이저 상태·그래디언트·파라미터를 장치들에 나눠 보관하는 방식.
 - [선형 어텐션 (Linear Attention)](linear-attention.md) — 어텐션 유사도를 특징 맵 내적으로 바꿔 시퀀스 길이에 선형인 비용과 고정 크기 순환 상태로 계산하는 어텐션 계열.
 - [스토리지 내 연산 (In-Storage Processing)](in-storage-processing.md) — 데이터를 호스트로 옮기지 않고 SSD 안의 연산 장치로 처리해, 호스트 인터페이스를 지나는 데이터 양을 줄이는 near-data processing 구조.

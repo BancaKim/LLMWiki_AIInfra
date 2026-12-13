@@ -74,3 +74,7 @@ timestamp: "2026-12-11"
 ## 참고문헌
 
 - DeepSeek-AI (2025). *DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models*. arXiv preprint. arXiv:2512.02556 — https://arxiv.org/abs/2512.02556
+
+## 관련 논문
+
+- [Generative Curation Yields Bigger and Better Data for Pretraining LLMs](generative-curation.md) — 규칙 기반 추출기·필터 체인이 웹 데이터를 잘못 버리거나 망가뜨리는 문제를, LLM 이 자연어 명세(spec)대로 원시 HTML 을 걸러 학습 텍스트로 바꾸는 Generative Curation 과 이를 FastText·소형 트랜스포머·ModernBERT·Rust 추출기 캐스케이드로 증류해 웹 규모로 돌리는 방식으로 해결하고, 17.1T 토큰 Atlantic-CC 를 공개한 연구.

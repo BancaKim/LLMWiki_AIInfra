@@ -11,10 +11,11 @@ timestamp: '2026-12-13'
 
 대규모 모델 학습 시스템: 데이터·텐서·파이프라인·전문가 병렬, 샤딩, 정밀도, 장애 내성.
 
-이 섹션에는 **7개**의 노트가 있습니다.
+이 섹션에는 **8개**의 노트가 있습니다.
 
 | ⭐ | 논문 | 연도 | 게재처 | 한 줄 요약 |
 |:--:|------|:----:|--------|-----------|
+|  | [Generative Curation Yields Bigger and Better Data for Pretraining LLMs](generative-curation.md) | 2026 | arXiv preprint | 규칙 기반 추출기·필터 체인이 웹 데이터를 잘못 버리거나 망가뜨리는 문제를, LLM 이 자연어 명세(spec)대로 원시 HTML 을 걸러 학습 텍스트로 바꾸는 Generative Curation 과 이를 FastText·소형 트랜스포머·ModernBERT·Rust 추출기 캐스케이드로 증류해 웹 규모로 돌리는 방식으로 해결하고, 17.1T 토큰 Atlantic-CC 를 공개한 연구. |
 |  | [GLM-5: from Vibe Coding to Agentic Engineering](glm-5.md) | 2026 | arXiv preprint | 장기 에이전트 작업용 744B MoE 모델의 학습·추론 비용과 에이전트 RL 의 GPU 유휴 문제를, dense MLA 모델의 DSA 희소 어텐션 연속 학습과 학습·추론을 분리한 비동기 에이전트 RL 인프라(slime·TITO·DP-aware 라우팅)로 해결한 기술 보고서. |
 |  | [On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability](qwen3-8-next.md) | 2026 | arXiv preprint | 125B-A6B MoE 인 Qwen3.8-Flash-Next 를 GDN 하이브리드 어텐션·압축 인덱서 희소 어텐션(QSA)·게이트 잔차(GR)·n-gram 임베딩과 Muon 옵티마이저로 설계하고, 손실·단계별 비용·하이퍼파라미터·학습 안정성을 함께 평가해 이전 397B-A17B 플래그십 수준의 품질을 약 1/9 학습 FLOPs 로 얻은 아키텍처 보고서. |
 | ⭐ | [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](deepseek-r1.md) | 2025 | Nature 2025 | 사람이 주석한 추론 궤적 없이 LLM 의 추론 능력을 키우기 위해, DeepSeek-V3-Base 에 규칙 기반 정답 보상과 GRPO 로 대규모 강화학습을 적용하고(R1-Zero) cold-start SFT·리젝션 샘플링·선호 보상을 더한 다단계 파이프라인(R1)과 전용 RL 인프라를 제시한 논문이다. |

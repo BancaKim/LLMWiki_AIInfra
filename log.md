@@ -9,6 +9,7 @@ description: AI Infra 위키의 시간순 변경 기록.
 ## 2026-12-13 — 논문 반영 (inbox)
 
 - `hardware/memllm.md` — MemLLM: End-to-end In-Storage Acceleration of On-device Retrieval-Augmented Generation using Precomputed KV Caches (arXiv preprint) · 신규 개념: `concepts/in-storage-processing.md`, `concepts/retrieval-augmented-generation.md` · 백링크 7곳
+- `training/generative-curation.md` — Generative Curation Yields Bigger and Better Data for Pretraining LLMs (arXiv preprint) · 신규 개념: `concepts/pretraining-data-curation.md` · 백링크 4곳
 
 ## 2026-12-11 — 논문 반영 (inbox)
 
