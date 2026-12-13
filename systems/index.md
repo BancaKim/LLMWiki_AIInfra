@@ -2,7 +2,7 @@
 type: Index
 title: 클러스터·시스템 (Systems)
 description: GPU 클러스터 스케줄링, 집합 통신·네트워크, 스토리지·체크포인트, 데이터센터 운영.
-timestamp: '2026-12-11'
+timestamp: '2026-12-13'
 ---
 
 # 클러스터·시스템 (Systems)

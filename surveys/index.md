@@ -2,7 +2,7 @@
 type: Index
 title: 서베이 (Surveys)
 description: AI 인프라 분야를 정리한 서베이·튜토리얼 논문.
-timestamp: '2026-12-11'
+timestamp: '2026-12-13'
 ---
 
 # 서베이 (Surveys)

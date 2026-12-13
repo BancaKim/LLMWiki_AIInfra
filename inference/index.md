@@ -2,7 +2,7 @@
 type: Index
 title: 추론·서빙 (Inference)
 description: LLM 서빙 엔진, 배칭·스케줄링, KV 캐시 관리, 추측 디코딩, 프리필/디코드 분리, 양자화 서빙.
-timestamp: '2026-12-11'
+timestamp: '2026-12-13'
 ---
 
 # 추론·서빙 (Inference)

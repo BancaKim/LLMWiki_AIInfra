@@ -2,7 +2,7 @@
 type: Index
 title: 커널·컴파일러 (Kernels)
 description: 어텐션 커널, 연산 융합, GPU 프로그래밍 언어, ML 컴파일러.
-timestamp: '2026-12-11'
+timestamp: '2026-12-13'
 ---
 
 # 커널·컴파일러 (Kernels)

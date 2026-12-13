@@ -6,6 +6,10 @@ description: AI Infra 위키의 시간순 변경 기록.
 
 # 변경 이력 (Changelog)
 
+## 2026-12-13 — 논문 반영 (inbox)
+
+- `hardware/memllm.md` — MemLLM: End-to-end In-Storage Acceleration of On-device Retrieval-Augmented Generation using Precomputed KV Caches (arXiv preprint) · 신규 개념: `concepts/in-storage-processing.md`, `concepts/retrieval-augmented-generation.md` · 백링크 7곳
+
 ## 2026-12-11 — 논문 반영 (inbox)
 
 - ⭐ `inference/linear-transformer.md` — Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention (ICML 2020) · 신규 개념: `concepts/linear-attention.md` · 백링크 4곳

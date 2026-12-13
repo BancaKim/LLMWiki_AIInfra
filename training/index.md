@@ -2,7 +2,7 @@
 type: Index
 title: 분산 학습 (Training)
 description: '대규모 모델 학습 시스템: 데이터·텐서·파이프라인·전문가 병렬, 샤딩, 정밀도, 장애 내성.'
-timestamp: '2026-12-11'
+timestamp: '2026-12-13'
 ---
 
 # 분산 학습 (Training)
